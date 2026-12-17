@@ -1,0 +1,22 @@
+[
+  {"id": 1, "type": "normal", "question": "What were Apple's total net sales in fiscal 2025?", "expected": "$416,161 million", "pages": [25, 26, 32, 39, 50, 51], "evidence": ["416,161"]},
+  {"id": 2, "type": "normal", "question": "How many full-time equivalent employees did Apple have as of September 27, 2025?", "expected": "Approximately 166,000", "pages": [7], "evidence": ["166,000"]},
+  {"id": 3, "type": "normal", "question": "What was Apple's total gross margin percentage in 2025?", "expected": "46.9%", "pages": [27], "evidence": ["46.9%"]},
+  {"id": 4, "type": "normal", "question": "How much did Apple spend on research and development in 2025?", "expected": "$34,550 million", "pages": [27, 32, 50], "evidence": ["34,550"]},
+  {"id": 5, "type": "normal", "question": "What was Apple's effective tax rate in 2025?", "expected": "15.6%", "pages": [28, 44], "evidence": ["15.6%"]},
+  {"id": 6, "type": "normal", "question": "What were Apple's diluted earnings per share in 2025?", "expected": "$7.46", "pages": [32, 39], "evidence": ["7.46"]},
+  {"id": 7, "type": "normal", "question": "What were Apple's total assets as of September 27, 2025?", "expected": "$359,241 million", "pages": [34], "evidence": ["359,241"]},
+  {"id": 8, "type": "normal", "question": "Where is Apple's headquarters located?", "expected": "Cupertino, California", "pages": [1, 20], "evidence": ["Cupertino"]},
+  {"id": 9, "type": "normal", "question": "What is Apple's quarterly cash dividend per share as of September 27, 2025?", "expected": "$0.26 per share", "pages": [29], "evidence": ["$0.26"]},
+  {"id": 10, "type": "normal", "question": "How much did the European Commission fine Apple in the Article 5(4) Investigation under the DMA?", "expected": "€500 million", "pages": [21], "evidence": ["€500 million"]},
+  {"id": 11, "type": "normal", "question": "Which firm is Apple's auditor, and since what year has it served?", "expected": "Ernst & Young LLP, since 2009", "pages": [53], "evidence": ["auditor since 2009"]},
+  {"id": 12, "type": "revenue", "question": "What was Apple's total revenue in fiscal 2025?", "expected": "$416,161 million", "pages": [25, 26, 32, 39, 50, 51], "evidence": ["416,161"]},
+  {"id": 13, "type": "revenue", "question": "How much revenue did the iPhone generate in 2025?", "expected": "$209,586 million", "pages": [26, 39], "evidence": ["209,586"]},
+  {"id": 14, "type": "revenue", "question": "What was Apple's Services revenue in 2025?", "expected": "$109,158 million", "pages": [26, 32, 39], "evidence": ["109,158"]},
+  {"id": 15, "type": "revenue", "question": "What was Apple's revenue in Greater China in 2025?", "expected": "$64,377 million", "pages": [25, 50, 51], "evidence": ["64,377"]},
+  {"id": 16, "type": "unanswerable", "question": "How many iPhone units did Apple sell in fiscal 2025?", "expected": null, "pages": [], "evidence": []},
+  {"id": 17, "type": "unanswerable", "question": "What was Tim Cook's total compensation in 2025?", "expected": null, "pages": [], "evidence": []},
+  {"id": 18, "type": "unanswerable", "question": "What were Apple's total net sales in fiscal 2019?", "expected": null, "pages": [], "evidence": []},
+  {"id": 19, "type": "unanswerable", "question": "What was Microsoft's revenue in 2025?", "expected": null, "pages": [], "evidence": []},
+  {"id": 20, "type": "unanswerable", "question": "What were the net sales of Apple Vision Pro in 2025?", "expected": null, "pages": [], "evidence": []}
+]

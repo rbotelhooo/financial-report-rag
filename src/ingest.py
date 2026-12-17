@@ -11,10 +11,10 @@ def get_collection():
 
 
 def ingest_pdf(pdf_path, collection) -> int:
-    """Processa um PDF e faz upsert dos seus chunks na coleção.
+    """Processa um PDF e substitui os seus chunks na coleção.
 
-    Usa upsert (não add) com ids determinísticos por ficheiro+índice, para
-    correr o ingest várias vezes sobre o mesmo PDF sem criar duplicados.
+    Apaga primeiro os chunks existentes deste ficheiro: se o tamanho dos chunks
+    mudar e passar a haver menos, não ficam restos da indexação anterior.
     """
     source = pdf_path.name
     pages = load_pdf_pages(pdf_path)
@@ -23,7 +23,8 @@ def ingest_pdf(pdf_path, collection) -> int:
     if not chunks:
         return 0
 
-    collection.upsert(
+    collection.delete(where={"source": source})
+    collection.add(
         ids=[f"{source}::{i}" for i in range(len(chunks))],
         documents=[c["text"] for c in chunks],
         metadatas=[c["metadata"] for c in chunks],

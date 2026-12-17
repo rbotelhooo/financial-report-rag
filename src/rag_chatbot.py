@@ -1,7 +1,7 @@
 from google import genai
 from google.genai import types
 
-from src.config import GEMINI_API_KEY, GEMINI_MODEL
+from src.config import GEMINI_API_KEY, GEMINI_MODEL, TOP_K
 from src.retriever import retrieve
 
 SYSTEM_PROMPT = """Es um assistente que responde a perguntas sobre relatórios financeiros e anuais de empresas.
@@ -20,7 +20,7 @@ def build_context(chunks: list[dict]) -> str:
     return "\n\n---\n\n".join(parts)
 
 
-def answer(question: str, top_k: int = 5) -> str:
+def answer(question: str, top_k: int = TOP_K) -> str:
     chunks = retrieve(question, top_k=top_k)
     context = build_context(chunks)
 
