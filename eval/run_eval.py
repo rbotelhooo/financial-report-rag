@@ -15,13 +15,14 @@ A correção das respostas é manual: preencher "correct" (true/false) no JSON
 gerado e correr `--summary` para ver os totais.
 """
 import argparse
+import hashlib
 import json
 import re
 import time
 from pathlib import Path
 
 from src import config
-from src.rag_chatbot import answer
+from src.rag_chatbot import SYSTEM_PROMPT, answer
 from src.retriever import retrieve
 
 EVAL_DIR = Path(__file__).resolve().parent
@@ -45,8 +46,8 @@ def answer_with_retry(question: str, attempts: int = 5) -> str:
             time.sleep(15 * (attempt + 1))
 
 
-def evaluate_retrieval() -> list[dict]:
-    questions = json.loads((EVAL_DIR / "questions.json").read_text())
+def evaluate_retrieval(questions_file: str) -> list[dict]:
+    questions = json.loads((EVAL_DIR / questions_file).read_text())
     results = []
     for q in questions:
         chunks = retrieve(q["question"])
@@ -83,7 +84,7 @@ def save(data: dict, path: Path) -> None:
 
 def summarise(data: dict) -> None:
     print(f"\n{data['label']}: {data['config']}")
-    for kind in ("normal", "revenue", "unanswerable", "total"):
+    for kind in ("normal", "revenue", "portugues", "unanswerable", "total"):
         rows = [r for r in data["results"] if kind in (r["type"], "total")]
         line = f"  {kind:<12}"
         answerable = [r for r in rows if r["page_hit"] is not None]
@@ -101,6 +102,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("label", help="nome do ficheiro de resultados")
     parser.add_argument("--retrieval-only", action="store_true")
+    parser.add_argument("--questions", default="questions.json",
+                        help="ficheiro de perguntas em eval/ (ex: holdout.json)")
     parser.add_argument("--summary", action="store_true", help="só mostra os totais guardados")
     args = parser.parse_args()
     path = RESULTS_DIR / f"{args.label}.json"
@@ -115,13 +118,15 @@ def main():
         "top_k": config.TOP_K,
         "hybrid": config.HYBRID_SEARCH,
         "llm": config.GEMINI_MODEL,
+        "prompt_sha": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:8],
     }
     if path.exists():
         data = json.loads(path.read_text())
         if data["config"] != run_config:
             parser.error(f"{path.name} foi criado com outra configuração; usa outro nome")
     else:
-        data = {"label": args.label, "config": run_config, "results": evaluate_retrieval()}
+        data = {"label": args.label, "config": run_config, "questions": args.questions,
+                "results": evaluate_retrieval(args.questions)}
         save(data, path)
 
     if not args.retrieval_only:

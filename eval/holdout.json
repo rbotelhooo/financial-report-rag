@@ -1,0 +1,7 @@
+[
+  {"id": 101, "type": "normal", "question": "What were Apple's Mac net sales in 2025?", "expected": "$33,708 million", "pages": [26, 39], "evidence": ["33,708"]},
+  {"id": 102, "type": "normal", "question": "How many shareholders of record did Apple have as of October 17, 2025?", "expected": "22,429", "pages": [22], "evidence": ["22,429"]},
+  {"id": 103, "type": "normal", "question": "How large were Apple's manufacturing purchase obligations as of September 27, 2025?", "expected": "$56.2 billion", "pages": [28], "evidence": ["56.2 billion"]},
+  {"id": 104, "type": "portugues", "question": "Quanto gastou a Apple a recomprar ações próprias em 2025?", "expected": "$89.3 billion", "pages": [29, 47], "evidence": ["89.3 billion"]},
+  {"id": 105, "type": "unanswerable", "question": "How much revenue did the App Store generate in 2025?", "expected": null, "pages": [], "evidence": []}
+]

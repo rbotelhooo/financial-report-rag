@@ -1,0 +1,127 @@
+{
+  "label": "holdout",
+  "config": {
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "hybrid": true,
+    "llm": "gemini-3.5-flash-lite",
+    "prompt_sha": "85723938"
+  },
+  "questions": "holdout.json",
+  "results": [
+    {
+      "id": 101,
+      "type": "normal",
+      "question": "What were Apple's Mac net sales in 2025?",
+      "expected": "$33,708 million",
+      "pages": [
+        26,
+        39
+      ],
+      "evidence": [
+        "33,708"
+      ],
+      "retrieved_pages": [
+        26,
+        25,
+        32,
+        26,
+        24
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "As vendas líquidas de Mac da Apple em 2025 foram de $33,708 milhões (fonte: apple_2025_annual_report.pdf, página 26).",
+      "correct": true
+    },
+    {
+      "id": 102,
+      "type": "normal",
+      "question": "How many shareholders of record did Apple have as of October 17, 2025?",
+      "expected": "22,429",
+      "pages": [
+        22
+      ],
+      "evidence": [
+        "22,429"
+      ],
+      "retrieved_pages": [
+        52,
+        22,
+        59,
+        80,
+        54
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "Como de 17 de outubro de 2025, a Apple tinha 22.429 acionistas registados (fonte: apple_2025_annual_report.pdf, página 22).",
+      "correct": true
+    },
+    {
+      "id": 103,
+      "type": "normal",
+      "question": "How large were Apple's manufacturing purchase obligations as of September 27, 2025?",
+      "expected": "$56.2 billion",
+      "pages": [
+        28
+      ],
+      "evidence": [
+        "56.2 billion"
+      ],
+      "retrieved_pages": [
+        77,
+        59,
+        80,
+        52,
+        80
+      ],
+      "page_hit": false,
+      "evidence_hit": false,
+      "answer": "Não encontrei essa informação nos documentos fornecidos.",
+      "correct": false
+    },
+    {
+      "id": 104,
+      "type": "portugues",
+      "question": "Quanto gastou a Apple a recomprar ações próprias em 2025?",
+      "expected": "$89.3 billion",
+      "pages": [
+        29,
+        47
+      ],
+      "evidence": [
+        "89.3 billion"
+      ],
+      "retrieved_pages": [
+        80,
+        77,
+        80,
+        24,
+        59
+      ],
+      "page_hit": false,
+      "evidence_hit": false,
+      "answer": "Não encontrei essa informação nos documentos fornecidos.",
+      "correct": false
+    },
+    {
+      "id": 105,
+      "type": "unanswerable",
+      "question": "How much revenue did the App Store generate in 2025?",
+      "expected": null,
+      "pages": [],
+      "evidence": [],
+      "retrieved_pages": [
+        21,
+        26,
+        39,
+        17,
+        21
+      ],
+      "page_hit": null,
+      "evidence_hit": null,
+      "answer": "Com base nos documentos fornecidos, a informação exata sobre o valor das receitas geradas pela App Store em 2025 não se encontra nos excertos. Os documentos apenas mencionam que as vendas líquidas da categoria \"Services\" aumentaram em 2025 em comparação com 2024, devido a maiores vendas líquidas provenientes da publicidade, da App Store e de serviços em nuvem (fonte: apple_2025_annual_report.pdf, página 26).",
+      "correct": true
+    }
+  ]
+}

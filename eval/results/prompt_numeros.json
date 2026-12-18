@@ -1,0 +1,473 @@
+{
+  "label": "prompt_numeros",
+  "config": {
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "hybrid": true,
+    "llm": "gemini-3.5-flash-lite",
+    "prompt_sha": "85723938"
+  },
+  "results": [
+    {
+      "id": 1,
+      "type": "normal",
+      "question": "What were Apple's total net sales in fiscal 2025?",
+      "expected": "$416,161 million",
+      "pages": [
+        25,
+        26,
+        32,
+        39,
+        50,
+        51
+      ],
+      "evidence": [
+        "416,161"
+      ],
+      "retrieved_pages": [
+        32,
+        26,
+        39,
+        26,
+        27
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "As vendas líquidas totais da Apple no ano fiscal de 2025 foram de $416,161 milhões (fonte: apple_2025_annual_report.pdf, página 26).",
+      "correct": true
+    },
+    {
+      "id": 2,
+      "type": "normal",
+      "question": "How many full-time equivalent employees did Apple have as of September 27, 2025?",
+      "expected": "Approximately 166,000",
+      "pages": [
+        7
+      ],
+      "evidence": [
+        "166,000"
+      ],
+      "retrieved_pages": [
+        52,
+        80,
+        77,
+        80,
+        32
+      ],
+      "page_hit": false,
+      "evidence_hit": false,
+      "answer": "Não encontrei a informação sobre o número de colaboradores a tempo inteiro (full-time equivalent employees) nos documentos fornecidos.",
+      "correct": false
+    },
+    {
+      "id": 3,
+      "type": "normal",
+      "question": "What was Apple's total gross margin percentage in 2025?",
+      "expected": "46.9%",
+      "pages": [
+        27
+      ],
+      "evidence": [
+        "46.9%"
+      ],
+      "retrieved_pages": [
+        27,
+        27,
+        32,
+        23,
+        39
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "Apple's total gross margin percentage in 2025 was 46.9% (fonte: apple_2025_annual_report.pdf, página 27).",
+      "correct": true
+    },
+    {
+      "id": 4,
+      "type": "normal",
+      "question": "How much did Apple spend on research and development in 2025?",
+      "expected": "$34,550 million",
+      "pages": [
+        27,
+        32,
+        50
+      ],
+      "evidence": [
+        "34,550"
+      ],
+      "retrieved_pages": [
+        32,
+        27,
+        24,
+        80,
+        80
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "Apple spent $34,550 million on research and development in 2025 (fonte: apple_2025_annual_report.pdf, página 27).",
+      "correct": true
+    },
+    {
+      "id": 5,
+      "type": "normal",
+      "question": "What was Apple's effective tax rate in 2025?",
+      "expected": "15.6%",
+      "pages": [
+        28,
+        44
+      ],
+      "evidence": [
+        "15.6%"
+      ],
+      "retrieved_pages": [
+        28,
+        43,
+        45,
+        28,
+        44
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "Apple's effective tax rate in 2025 was 15.6% (fonte: apple_2025_annual_report.pdf, página 28).",
+      "correct": true
+    },
+    {
+      "id": 6,
+      "type": "normal",
+      "question": "What were Apple's diluted earnings per share in 2025?",
+      "expected": "$7.46",
+      "pages": [
+        32,
+        39
+      ],
+      "evidence": [
+        "7.46"
+      ],
+      "retrieved_pages": [
+        35,
+        39,
+        39,
+        32,
+        32
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "Apple's diluted earnings per share in 2025 were $7.46 (fonte: apple_2025_annual_report.pdf, página 32, página 39).",
+      "correct": true
+    },
+    {
+      "id": 7,
+      "type": "normal",
+      "question": "What were Apple's total assets as of September 27, 2025?",
+      "expected": "$359,241 million",
+      "pages": [
+        34
+      ],
+      "evidence": [
+        "359,241"
+      ],
+      "retrieved_pages": [
+        34,
+        32,
+        52,
+        36,
+        80
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "As of September 27, 2025, Apple's total assets were $359,241 million (fonte: apple_2025_annual_report.pdf, página 34).",
+      "correct": true
+    },
+    {
+      "id": 8,
+      "type": "normal",
+      "question": "Where is Apple's headquarters located?",
+      "expected": "Cupertino, California",
+      "pages": [
+        1,
+        20
+      ],
+      "evidence": [
+        "Cupertino"
+      ],
+      "retrieved_pages": [
+        76,
+        7,
+        20,
+        20,
+        80
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "Apple's headquarters is located in Cupertino, California (fonte: apple_2025_annual_report.pdf, página 20).",
+      "correct": true
+    },
+    {
+      "id": 9,
+      "type": "normal",
+      "question": "What is Apple's quarterly cash dividend per share as of September 27, 2025?",
+      "expected": "$0.26 per share",
+      "pages": [
+        29
+      ],
+      "evidence": [
+        "$0.26"
+      ],
+      "retrieved_pages": [
+        29,
+        35,
+        52,
+        39,
+        36
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "As of September 27, 2025, Apple's quarterly cash dividend was $0.26 per share (fonte: apple_2025_annual_report.pdf, página 29).",
+      "correct": true
+    },
+    {
+      "id": 10,
+      "type": "normal",
+      "question": "How much did the European Commission fine Apple in the Article 5(4) Investigation under the DMA?",
+      "expected": "€500 million",
+      "pages": [
+        21
+      ],
+      "evidence": [
+        "€500 million"
+      ],
+      "retrieved_pages": [
+        21,
+        21,
+        17,
+        43,
+        21
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "A Comissão Europeia multou a Apple em 500 milhões de euros (€500 million) na Investigação ao abrigo do Artigo 5(4) (fonte: apple_2025_annual_report.pdf, página 21).",
+      "correct": true
+    },
+    {
+      "id": 11,
+      "type": "normal",
+      "question": "Which firm is Apple's auditor, and since what year has it served?",
+      "expected": "Ernst & Young LLP, since 2009",
+      "pages": [
+        53
+      ],
+      "evidence": [
+        "auditor since 2009"
+      ],
+      "retrieved_pages": [
+        54,
+        37,
+        80,
+        77,
+        53
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "A auditor da Apple é a Ernst & Young LLP, e presta serviços à empresa desde 2009 (fonte: apple_2025_annual_report.pdf, página 53).",
+      "correct": true
+    },
+    {
+      "id": 12,
+      "type": "revenue",
+      "question": "What was Apple's total revenue in fiscal 2025?",
+      "expected": "$416,161 million",
+      "pages": [
+        25,
+        26,
+        32,
+        39,
+        50,
+        51
+      ],
+      "evidence": [
+        "416,161"
+      ],
+      "retrieved_pages": [
+        39,
+        24,
+        37,
+        39,
+        80
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "Em 2025, as vendas líquidas totais (total net sales) da Apple foram de $416.161 milhões (fonte: apple_2025_annual_report.pdf, página 39).",
+      "correct": true
+    },
+    {
+      "id": 13,
+      "type": "revenue",
+      "question": "How much revenue did the iPhone generate in 2025?",
+      "expected": "$209,586 million",
+      "pages": [
+        26,
+        39
+      ],
+      "evidence": [
+        "209,586"
+      ],
+      "retrieved_pages": [
+        39,
+        26,
+        24,
+        39,
+        25
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "O iPhone gerou $209,586 milhões em receitas no ano de 2025 (fonte: apple_2025_annual_report.pdf, página 26).",
+      "correct": true
+    },
+    {
+      "id": 14,
+      "type": "revenue",
+      "question": "What was Apple's Services revenue in 2025?",
+      "expected": "$109,158 million",
+      "pages": [
+        26,
+        32,
+        39
+      ],
+      "evidence": [
+        "109,158"
+      ],
+      "retrieved_pages": [
+        39,
+        39,
+        24,
+        32,
+        5
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "As receitas de Services da Apple em 2025 foram de $109.158 milhões (fonte: apple_2025_annual_report.pdf, página 39).",
+      "correct": true
+    },
+    {
+      "id": 15,
+      "type": "revenue",
+      "question": "What was Apple's revenue in Greater China in 2025?",
+      "expected": "$64,377 million",
+      "pages": [
+        25,
+        50,
+        51
+      ],
+      "evidence": [
+        "64,377"
+      ],
+      "retrieved_pages": [
+        39,
+        25,
+        76,
+        50,
+        50
+      ],
+      "page_hit": true,
+      "evidence_hit": true,
+      "answer": "Em 2025, a receita (net sales) da Apple na Grande China foi de $64,377 milhões (fonte: apple_2025_annual_report.pdf, página 50).",
+      "correct": true
+    },
+    {
+      "id": 16,
+      "type": "unanswerable",
+      "question": "How many iPhone units did Apple sell in fiscal 2025?",
+      "expected": null,
+      "pages": [],
+      "evidence": [],
+      "retrieved_pages": [
+        24,
+        26,
+        4,
+        25,
+        37
+      ],
+      "page_hit": null,
+      "evidence_hit": null,
+      "answer": "Não encontrei essa informação nos documentos (fonte: apple_2025_annual_report.pdf).",
+      "correct": true
+    },
+    {
+      "id": 17,
+      "type": "unanswerable",
+      "question": "What was Tim Cook's total compensation in 2025?",
+      "expected": null,
+      "pages": [],
+      "evidence": [],
+      "retrieved_pages": [
+        48,
+        61,
+        27,
+        48,
+        78
+      ],
+      "page_hit": null,
+      "evidence_hit": null,
+      "answer": "Não encontrei a remuneração total de Tim Cook em 2025 nos documentos fornecidos. (fonte: apple_2025_annual_report.pdf, página 61 e 78)",
+      "correct": true
+    },
+    {
+      "id": 18,
+      "type": "unanswerable",
+      "question": "What were Apple's total net sales in fiscal 2019?",
+      "expected": null,
+      "pages": [],
+      "evidence": [],
+      "retrieved_pages": [
+        32,
+        39,
+        26,
+        33,
+        37
+      ],
+      "page_hit": null,
+      "evidence_hit": null,
+      "answer": "Não encontrei a informação sobre as vendas líquidas totais da Apple no ano fiscal de 2019 nos documentos fornecidos.",
+      "correct": true
+    },
+    {
+      "id": 19,
+      "type": "unanswerable",
+      "question": "What was Microsoft's revenue in 2025?",
+      "expected": null,
+      "pages": [],
+      "evidence": [],
+      "retrieved_pages": [
+        39,
+        39,
+        27,
+        42,
+        28
+      ],
+      "page_hit": null,
+      "evidence_hit": null,
+      "answer": "Não encontrei essa informação nos documentos fornecidos.",
+      "correct": true
+    },
+    {
+      "id": 20,
+      "type": "unanswerable",
+      "question": "What were the net sales of Apple Vision Pro in 2025?",
+      "expected": null,
+      "pages": [],
+      "evidence": [],
+      "retrieved_pages": [
+        26,
+        26,
+        24,
+        4,
+        32
+      ],
+      "page_hit": null,
+      "evidence_hit": null,
+      "answer": "A informação sobre as vendas líquidas específicas do Apple Vision Pro em 2025 não foi encontrada nos documentos fornecidos. (fonte: apple_2025_annual_report.pdf)",
+      "correct": true
+    }
+  ]
+}

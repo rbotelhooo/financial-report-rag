@@ -10,7 +10,8 @@ Regras:
 - Responde APENAS com base nos excertos de documentos fornecidos no contexto abaixo.
 - Se a informação não estiver no contexto, diz claramente que não a encontraste nos documentos, não inventes.
 - Sempre que possível, indica a página de onde vem a informação, no formato (fonte: ficheiro, página X).
-- Sê direto e conciso; usa números exatos quando existirem no contexto."""
+- Sê direto e conciso; usa números exatos quando existirem no contexto.
+- Indica os valores exatamente como aparecem no documento, com a mesma unidade; não convertas unidades (ex: milhões para mil milhões)."""
 
 
 def build_context(chunks: list[dict]) -> str:

@@ -100,15 +100,15 @@ disponibilizados dizem respeito apenas ao relatório financeiro da Apple Inc.
 
 20 perguntas sobre o 10-K da Apple ([eval/questions.json](eval/questions.json)), com resposta esperada e páginas: 11 normais, 4 que dizem "revenue" em vez de "net sales" e 5 sem resposta no documento.
 
-| | Antes | Só chunks 800/100 | Final |
-|---|---|---|---|
-| Chunk / overlap | 1500 / 200 | 800 / 100 | 800 / 100 |
-| Rodapés removidos | não | não | sim |
-| Pesquisa | semântica | semântica | híbrida |
-| **Recall@5** (página certa nos 5 chunks) | 14/15 | 13/15 | 14/15 |
-| **Valor da resposta nos 5 chunks** | 13/15 | 10/15 | 14/15 |
-| **Respostas corretas** (verificação manual) | 18/20 | 14/20 | 18/20 |
-| Recusas corretas, incluídas acima | 5/5 | 5/5 | 5/5 |
+| | Antes | Só chunks 800/100 | Rodapés + híbrida | Final (+ regra dos números) |
+|---|---|---|---|---|
+| Chunk / overlap | 1500 / 200 | 800 / 100 | 800 / 100 | 800 / 100 |
+| Rodapés removidos | não | não | sim | sim |
+| Pesquisa | semântica | semântica | híbrida | híbrida |
+| **Recall@5** (página certa nos 5 chunks) | 14/15 | 13/15 | 14/15 | 14/15 |
+| **Valor da resposta nos 5 chunks** | 13/15 | 10/15 | 14/15 | 14/15 |
+| **Respostas corretas** (verificação manual) | 18/20 | 14/20 | 18/20 | 19/20 |
+| Recusas corretas, incluídas acima | 5/5 | 5/5 | 5/5 | 5/5 |
 
 O que se aprendeu:
 
@@ -116,21 +116,33 @@ O que se aprendeu:
 - **Remover o rodapé** subiu o valor recuperado de 10/15 para 12/15, e **a pesquisa híbrida** para 14/15.
 - **O ganho global nestas perguntas é pequeno**: mais uma com o valor recuperado e o mesmo total de respostas certas. Com 20 perguntas, diferenças de uma ou duas não são conclusivas.
 - **As 4 perguntas "revenue" já recuperavam o valor certo antes**, por isso não mostram melhoria nesse problema.
+- **A regra no prompt** ("valores como no documento, sem converter unidades") eliminou a conversão errada na pergunta de Services. Foi uma única execução, e o LLM não é determinístico.
 - O BM25 sozinho chegou a 15/15, mas as perguntas usam o vocabulário do relatório, o que o favorece. Por isso ficou a pesquisa híbrida.
 
 Uma resposta com um valor errado ou contraditório conta como incorreta, mesmo que também traga o certo. As respostas foram geradas com o `gemini-3.5-flash-lite`, porque o plano gratuito só permitia 20 pedidos por dia ao modelo por defeito. As alterações foram escolhidas com estas mesmas perguntas, por isso falta confirmá-las com perguntas novas.
+
+### Perguntas novas
+
+Depois das alterações, corri uma única vez 5 perguntas que nunca tinham sido usadas ([eval/holdout.json](eval/holdout.json)): 3 normais, 1 em português e 1 sem resposta. Acertou **3/5**: duas de valores, sobre o Mac e os acionistas, e a recusa. Falhou:
+
+- **Obrigações de compra a fabricantes:** o chunk certo é o 1.º no BM25 mas o 31.º na pesquisa semântica, e a fusão deixa-o fora dos 5. É o mesmo problema da pergunta dos empregados (33.º na semântica, 1.º no BM25; com chunks de 1500 era o 1.º).
+- **Recompras de ações, em português:** nenhuma das pesquisas encontra o chunk (205.º e 38.º).
+
+Por isso não ajustei mais nada: estes resultados contam como limitação.
 
 ```bash
 ./venv/bin/python -m eval.run_eval nome                    # recuperação e respostas
 ./venv/bin/python -m eval.run_eval nome --retrieval-only   # sem chamar o LLM
 ./venv/bin/python -m eval.run_eval final --summary         # totais guardados
+./venv/bin/python -m eval.run_eval holdout --questions holdout.json
 ```
 
 ## Limitações conhecidas
 
 - **Perguntas em português continuam menos fiáveis.** O modelo de embeddings é inglês e o BM25 só encontra palavras iguais. Em 4 perguntas com "receita", o valor certo foi recuperado em 3 (antes das alterações, em 1).
-- **O LLM pode errar ao reescrever números.** Numa resposta, acrescentou ao valor certo uma conversão mil vezes maior.
-- **7 dos chunks de 800 caracteres** continuavam acima dos 256 tokens (medido antes de remover os rodapés), por serem tabelas densas em números.
+- **A fusão dá o mesmo peso às duas pesquisas.** Quando uma põe o chunk certo em 1.º e a outra em 30.º, ele perde para chunks medianos nas duas. Foi o que falhou nas perguntas dos empregados e das obrigações de compra. Próximo passo possível: dar mais peso ao BM25 ou aumentar o top-k, testado com perguntas novas.
+- **O LLM pode errar ao reescrever números.** Sem a regra no prompt, acrescentou uma vez ao valor certo uma conversão mil vezes maior.
+- **7 dos 418 chunks** continuam acima dos 256 tokens (0,26% do texto fica fora), por serem tabelas densas em números.
 - Só foi testado com um documento (10-K da Apple, FY2025). Múltiplas empresas/comparações entre relatórios ainda não foram validadas.
 
 ## Notas
